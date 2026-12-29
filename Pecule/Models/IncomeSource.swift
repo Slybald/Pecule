@@ -91,7 +91,7 @@ final class IncomeSource: Identifiable {
     }
 
     // Les dates de début et de fin sont choisies, et affichées, en heure locale : on les compare en mois
-    // civils du calendrier fourni, comme le reste du calcul du mois. Les lire en UTC (m091) faisait commencer
+    // civils du calendrier fourni, comme le reste du calcul du mois. Les lire en UTC faisait commencer
     // en septembre un revenu du 1er octobre saisi à 00:30 à Paris, et finir en novembre un revenu du
     // 31 octobre saisi à 20:00 à New York.
     func applies(toMonthContaining date: Date, calendar: Calendar = .current) -> Bool {

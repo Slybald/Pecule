@@ -13,7 +13,7 @@ This folder contains the native iOS automation workflow for Pécule.
 ## Scripts
 
 - `tools/automation/test.sh unit | ui-core | ui-full | only <Target/Class/method>`
-  Single entry point for agents and humans. Refuses to start (exit 3) while an
+  Single entry point. Refuses to start (exit 3) while an
   `xcodebuild` is running, writes the full log to `artifacts/test-results/<mode>.log`,
   prints the duration, the pass/fail/skip summary and only the failures, and
   returns the suite's exit code. Uses one DerivedData folder per checkout
@@ -45,7 +45,7 @@ This folder contains the native iOS automation workflow for Pécule.
 The app reads these environment variables at launch:
 
 - `PECULE_UI_TESTS_USE_IN_MEMORY_STORE=1`
-- `PECULE_AUTOMATION_DATA_MODE=seeded|empty`
+- `PECULE_AUTOMATION_DATA_MODE=seeded|empty|bankStress`
 - `PECULE_AUTOMATION_DISABLE_ANIMATIONS=1`
 
 UI tests also force:

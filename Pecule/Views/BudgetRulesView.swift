@@ -272,7 +272,7 @@ struct BudgetRuleFormView: View {
             } header: {
                 Text(AppLocalizer.string("budgetForm.amount.label", locale: locale))
             } footer: {
-                // La règle n'est pas datée : la modifier depuis un mois la change pour tous les mois (m070).
+                // La règle n'est pas datée : la modifier depuis un mois la change pour tous les mois.
                 Text(AppLocalizer.string("budgetForm.appliesToAllMonths", locale: locale))
                     .accessibilityIdentifier("budget-form-applies-to-all-months")
             }

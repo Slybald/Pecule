@@ -61,7 +61,7 @@ extension PeculeDataStore {
     // Un achat rattaché à une opération bancaire ne doit pas apparaître deux fois. Le lien peut
     // pointer hors de la fenêtre affichée : on lit donc les seules lignes rattachées, qui sont peu
     // nombreuses, plutôt que de relire toute la table pour reconstituer cet ensemble. Seul le lien vers
-    // une opération qui compte dans les totaux d'un compte inclus représente l'achat (m093) : le prédicat
+    // une opération qui compte dans les totaux d'un compte inclus représente l'achat : le prédicat
     // est celui d'Achats et d'Opérations, `ManualPurchaseCoverageService.settledPurchaseIDs`.
     func linkedPurchaseIDs(includedAccountIDs: Set<UUID>) throws -> Set<UUID> {
         let descriptor = FetchDescriptor<BankTransaction>(predicate: #Predicate { $0.linkedPurchaseID != nil })

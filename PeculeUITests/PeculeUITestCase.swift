@@ -49,7 +49,11 @@ class PeculeUITestCase: XCTestCase {
         let disable = identifiedElement(in: app, identifier: "settings-developer-disable")
         app.swipeUp()
         if enabled, !disable.exists {
-            for _ in 0 ..< 5 { row.tap() }
+            // L'app remet le compteur à zéro après 2 s. Sur l'exécuteur de CI, retrouver la ligne avant chaque appui
+            // peut prendre plus : son centre est lu une fois, puis touché par coordonnées.
+            let center = app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: row.frame.midX, dy: row.frame.midY))
+            for _ in 0 ..< 5 { center.tap() }
             app.swipeUp()
             XCTAssertTrue(disable.waitForExistence(timeout: 5), "cinq appuis sur Version doivent activer le mode développeur")
         } else if !enabled, disable.exists {
