@@ -97,8 +97,9 @@ final class ProductEvolutionUITests: PeculeUITestCase {
         let row = identifiedElement(in: app, identifier: "budget-row-groceries")
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
-        waitForScreen(in: app, identifier: "operations-screen")
-        XCTAssertTrue(identifiedElement(in: app, identifier: "operations-empty").exists)
+        // Sans compte bancaire, la ligne de budget ouvre les lignes saisies, pas la liste des opérations.
+        waitForScreen(in: app, identifier: "budget-lines-screen")
+        XCTAssertTrue(identifiedElement(in: app, identifier: "budget-lines-empty").exists)
     }
 
     func testFiveDestinationsAndSecondaryHabits() {
