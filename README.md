@@ -1,6 +1,6 @@
 # Pécule
 
-**Pécule est une application iPhone de budget : elle relie tes comptes bancaires, suit tes opérations et te dit ce qu'il te reste à dépenser ce mois-ci, sans que tes données quittent ton téléphone.**
+**Pécule est une application iPhone de budget : elle relie tes comptes bancaires, suit tes opérations et te dit ce qu'il te reste à dépenser ce mois-ci. Tes opérations restent sur ton téléphone.**
 
 Pensée pour une personne qui veut piloter son argent (budget du mois, échéances, objectifs d'épargne) plutôt que le subir. Les opérations sont stockées sur l'appareil ; la banque n'est contactée que par une petite passerelle qui ne garde aucune opération.
 
@@ -20,8 +20,8 @@ Pensée pour une personne qui veut piloter son argent (budget du mois, échéanc
 - **Opérations** : recherche, filtres, catégorisation automatique, rapprochement avec les abonnements et les achats saisis.
 - **Budget** : plafonds par catégorie, provisions (impôts, assurances annuelles), engagements et échéanciers, simulation d'un achat avant de le faire.
 - **Objectifs d'épargne** : répartition de la marge entre plusieurs objectifs, réserve par objectif.
-- **Analyse** : score de santé financière, rapport mensuel (PDF), export CSV, conseiller IA qui tourne sur l'appareil (Foundation Models) et ne reçoit que des agrégats.
-- **Confidentialité** : écran masqué dans le sélecteur d'applications, base chargée avec copie automatique avant chaque migration, aucune donnée bancaire côté serveur.
+- **Analyse** : score de santé financière, rapport mensuel (PDF), export CSV, conseiller IA qui tourne sur l'appareil (Foundation Models, sur les iPhone compatibles Apple Intelligence) et ne reçoit que des agrégats.
+- **Confidentialité** : écran masqué dans le sélecteur d'applications, base copiée automatiquement avant chaque migration. La passerelle ne conserve ni opérations ni soldes ; elle garde les liaisons (identifiants, nom du compte, IBAN masqué et son empreinte).
 - **Raccourcis Siri** (App Intents), français et anglais.
 
 ## Pile technique
@@ -30,7 +30,7 @@ Pensée pour une personne qui veut piloter son argent (budget du mois, échéanc
 |---|---|
 | App iOS (26+) | Swift 6, SwiftUI, SwiftData (6 versions de schéma, migration avec copie préalable), App Intents, Foundation Models, Swift Charts |
 | Passerelle bancaire | Cloudflare Workers, TypeScript, Enable Banking, Sign in with Apple (socle multi-utilisateur) |
-| Qualité | XCTest (572 tests unitaires, tests d'interface), Vitest (77 tests passerelle), GitHub Actions, XcodeGen |
+| Qualité | XCTest (572 tests unitaires, tests d'interface), Vitest (80 tests passerelle) et 5 tests d'exécution sur SQLite, GitHub Actions, XcodeGen |
 
 Le code est organisé en services purs et testables (montants en `Decimal`, horloge et calendrier injectables) ; les écrans SwiftUI ne portent aucun calcul. Les anciens schémas SwiftData sont figés et protégés par un contrôle de CI (`tools/automation/check_frozen_schemas.sh`).
 
@@ -42,6 +42,12 @@ gateway/           passerelle Cloudflare Worker (TypeScript)
 tools/automation/  scripts de test et de CI
 docs/              notes d'architecture
 ```
+
+## Limites
+
+- Pas diffusée sur l'App Store : il faut la compiler soi-même.
+- iPhone sous iOS 26, en français ou en anglais.
+- La liaison bancaire demande sa propre application Enable Banking et sa propre passerelle Cloudflare. Cette passerelle est prévue pour une seule personne ; le mode multi-utilisateur n'est pas terminé ([où il en est](docs/multi-user-foundation.md)).
 
 ## Installation
 
