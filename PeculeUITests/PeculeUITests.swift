@@ -503,7 +503,8 @@ final class PeculeSmokeUITests: PeculeUITestCase {
         XCTAssertTrue(app.buttons["dashboard-settings-button"].waitForExistence(timeout: 5))
 
         openSpendingSegment(in: app, "subscriptions")
-        XCTAssertTrue(app.buttons["subscriptions-add-button"].waitForExistence(timeout: 5))
+        // L'arbre d'accessibilité en cas d'échec dit quel écran était affiché à la place.
+        XCTAssertTrue(app.buttons["subscriptions-add-button"].waitForExistence(timeout: 5), app.debugDescription)
 
         openSpendingSegment(in: app, "purchases")
         XCTAssertTrue(app.buttons["purchases-add-button"].waitForExistence(timeout: 5))
