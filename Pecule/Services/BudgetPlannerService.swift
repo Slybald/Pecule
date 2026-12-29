@@ -27,7 +27,7 @@ struct BudgetPlannerService {
         includedAccountIDs: Set<UUID> = [],
         prefersBankAmounts: Bool = true
     ) -> MonthlyFinancialSummary {
-        // Une seule définition du mois pour tout le calcul (m090) : celle du calendrier injecté. Revenus,
+        // Une seule définition du mois pour tout le calcul : celle du calendrier injecté. Revenus,
         // plafonds et dépenses se lisaient sinon dans deux mois différents (UTC puis local) aux bornes.
         let month = monthInterval(containing: date ?? referenceDateProvider())
         let monthStart = month.start
@@ -125,7 +125,7 @@ struct BudgetPlannerService {
     }
 
     /// Une ligne de dépense du plan du mois : ce que le montant d'une catégorie additionne. La liste ouverte
-    /// depuis une ligne de budget (m094) est celle-ci, pas une recherche parallèle dans les opérations :
+    /// depuis une ligne de budget est celle-ci, pas une recherche parallèle dans les opérations :
     /// abonnements actifs, achats du mois et opérations non rattachées y figurent, et leur somme est le
     /// montant affiché.
     struct SpendingLine: Identifiable, Equatable {

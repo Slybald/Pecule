@@ -404,7 +404,7 @@ final class PeculeSmokeUITests: PeculeUITestCase {
         let groceriesRow = identifiedElement(in: app, identifier: "budget-row-groceries")
         XCTAssertTrue(scrollUntilExists(in: app, identifier: "budget-row-groceries"))
         groceriesRow.tap()
-        // En mode manuel, la ligne ouvre les lignes du plan du mois (m094), dont la somme est le montant affiché ;
+        // En mode manuel, la ligne ouvre les lignes du plan du mois, dont la somme est le montant affiché ;
         // Opérations n'est la destination qu'en mode bancaire (voir ProductEvolutionUITests).
         XCTAssertTrue(identifiedElement(in: app, identifier: "budget-lines-total").waitForExistence(timeout: 5))
     }

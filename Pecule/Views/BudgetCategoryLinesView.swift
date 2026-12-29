@@ -20,7 +20,7 @@ struct BudgetSpendingListView: View {
 
 /// Les lignes que le plan manuel du mois additionne (abonnements actifs, achats du mois), pour une catégorie ou
 /// pour tout le mois. `OperationsView` ne produit ni les abonnements ni les achats rattachés : la somme de sa
-/// liste n'était pas le montant de la ligne de budget (m094).
+/// liste n'était pas le montant de la ligne de budget.
 struct BudgetCategoryLinesView: View {
     let month: Date
     let category: ExpenseCategory?

@@ -827,7 +827,7 @@ final class AppState: ObservableObject {
 
     // Ce que le montant dépensé du plan du mois additionne, ligne par ligne (abonnements actifs, achats du
     // mois). C'est la liste ouverte depuis une ligne de budget en mode manuel : produite par le même service
-    // que le montant, sa somme est ce montant (m094). Sans catégorie, toutes les lignes du mois.
+    // que le montant, sa somme est ce montant. Sans catégorie, toutes les lignes du mois.
     func plannedSpendingLines(
         in month: Date,
         category: ExpenseCategory? = nil,
