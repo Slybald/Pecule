@@ -4,11 +4,11 @@
 
 ## Séparation des modes
 
-Le déploiement existant reste inchangé. `wrangler.toml` ne lie aucun `IdentityVault` et n'active pas `AUTH_MODE=multi_user`. Le mode historique ne convient qu'à l'usage personnel actuel ; ne jamais donner son bearer aux amis.
+Le déploiement existant reste inchangé. `wrangler.toml` ne lie aucun `IdentityVault` et n'active pas `AUTH_MODE=multi_user`. Le mode historique ne convient qu'à l'usage personnel actuel ; ne jamais donner son bearer à un autre utilisateur.
 
 Le nouveau mode doit être choisi explicitement. Il utilise des sessions individuelles opaques et vérifie leur propriétaire sur les routes de liaisons, soldes et transactions. Un binding absent donne une erreur, pas un repli vers le bearer historique. Le bearer administrateur n'accède qu'aux diagnostics dans ce mode ; les sessions utilisateur ne donnent pas accès aux diagnostics.
 
-`wrangler.multi-user.local.toml` décrit un environnement local uniquement, avec un stockage Durable Object SQLite. Ne pas le déployer. La configuration des environnements réels nécessitera un accord et une migration coordonnée avec iOS.
+Aucune configuration de déploiement de ce mode n'est versionnée ; les tests le lancent en local avec un stockage Durable Object SQLite. La configuration des environnements réels nécessitera un accord et une migration coordonnée avec iOS.
 
 ## Sessions et stockage
 
@@ -28,7 +28,7 @@ Le stockage transactionnel est choisi pour les sessions, la révocation et les �
 
 Depuis `gateway` : `npm test` puis `npm run typecheck`.
 
-La suite comprend 73 tests Vitest (dont vérification Apple et tests A/B des routes) et cinq tests exécutés dans workerd avec SQLite réel local : callback concurrent, isolation propriétaire, absence de recréation après suppression, révocation de session et consommation atomique des défis de connexion.
+La suite comprend 80 tests Vitest (dont vérification Apple et tests A/B des routes) et cinq tests exécutés dans workerd avec SQLite réel local : callback concurrent, isolation propriétaire, absence de recréation après suppression, révocation de session et consommation atomique des défis de connexion.
 
 `esbuild` et `miniflare` sont épinglés aux versions déjà présentes via Wrangler. Miniflare 5 est actuellement une version alpha dans cette chaîne ; les tests utilisent son adaptateur officiel `convertV4MiniflareOptions`. Toute mise à niveau doit relancer les tests runtime. Aucun test ne contacte une banque ni une ressource de production.
 
@@ -40,7 +40,7 @@ Le défi est consommé atomiquement avant vérification : une tentative échoué
 
 Références : [vérification Apple](https://developer.apple.com/documentation/signinwithapple/verifying-a-user), [résolution des clés avec jose](https://github.com/panva/jose/blob/main/docs/jwks/remote/functions/createRemoteJWKSet.md).
 
-## Restant avant d'activer le mode pour Nicolas et ses amis
+## Restant avant d'activer le mode multi-utilisateur
 
 1. Configuration Apple réelle et validation de bout en bout avec iOS ; les tests actuels utilisent des clés synthétiques.
 2. Limites supplémentaires par utilisateur sur les créations de sessions/liaisons, au-delà de la limite IP de connexion existante.
@@ -50,4 +50,4 @@ Références : [vérification Apple](https://developer.apple.com/documentation/s
 6. Purge durable des sessions et états expirés, reprises de nettoyage de sessions bancaires orphelines et limites de rétention.
 7. Validation de bout en bout, configuration Apple/cloud approuvée et déploiement coordonné. La disponibilité des services et leurs coûts ne sont pas validés par les tests locaux.
 
-Le lot 1 complet reste ouvert tant que ces points ne sont pas traités. Les lots suivants restent décrits dans le plan directeur.
+Le lot 1 complet reste ouvert tant que ces points ne sont pas traités.
